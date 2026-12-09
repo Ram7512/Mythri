@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mythri-blue: #0879d1;
+  --color-mythri-bright: #0c9ef0;
+  --color-mythri-deep: #003495;
+  --color-mythri-gold: #fcaf3c;
+  --color-mythri-gray: #636363;
+  --color-mythri-background: #f5fafe;
+  --color-mythri-text: #243447;
+  --font-sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: #f5fafe;
+    color: #243447;
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(252, 175, 60, 0.9);
+    outline-offset: 3px;
+  }
+}

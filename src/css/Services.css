@@ -1,0 +1,187 @@
+.services-section {
+  background:
+    radial-gradient(ellipse at 8% 96%, rgba(252, 175, 60, 0.14), transparent 30%),
+    linear-gradient(125deg, #e4f0ff 0%, #eaf4ff 55%, #fff7e8 100%);
+}
+
+.services-eyebrow {
+  color: #1762a9;
+}
+
+.services-tabs {
+  border: 1px solid rgba(0, 52, 149, 0.1);
+  background: #eef6fc;
+}
+
+.services-tab {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  color: #60748a;
+  cursor: pointer;
+}
+
+.services-tab:hover {
+  color: #003495;
+}
+
+.services-tab.is-selected {
+  color: #003495;
+}
+
+.service-tab-indicator {
+  position: absolute;
+  z-index: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(0, 52, 149, 0.11);
+  inset: 0;
+}
+
+.services-panel:focus-visible {
+  outline: 3px solid rgba(252, 175, 60, 0.75);
+  outline-offset: 6px;
+}
+
+.services-marquee {
+  overflow: hidden;
+  padding: 8px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.services-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.services-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: services-scroll 52s linear infinite;
+  will-change: transform;
+}
+
+.service-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.services-marquee:hover .services-marquee-track,
+.services-marquee:focus-within .services-marquee-track {
+  animation-play-state: paused;
+}
+
+.services-marquee.is-static {
+  overflow-x: auto;
+}
+
+.services-marquee.is-static .services-marquee-track {
+  animation: none;
+  will-change: auto;
+}
+
+.services-marquee.is-static .service-marquee-group[aria-hidden='true'] {
+  display: none;
+}
+
+@keyframes services-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.services-marquee:focus-visible {
+  outline: 3px solid rgba(252, 175, 60, 0.75);
+  outline-offset: 6px;
+}
+
+.service-card {
+  border-color: rgba(0, 52, 149, 0.1);
+  background: linear-gradient(145deg, #fff 0%, #f2f8ff 100%);
+  box-shadow:
+    0 14px 36px rgba(18, 54, 91, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.service-card:hover {
+  border-color: rgba(8, 121, 209, 0.32);
+  background: linear-gradient(145deg, #fff 0%, #eaf5ff 100%);
+  box-shadow:
+    0 24px 48px rgba(18, 54, 91, 0.11),
+    0 0 24px rgba(252, 175, 60, 0.1);
+}
+
+.service-icon-wrap {
+  border: 1px solid rgba(252, 175, 60, 0.48);
+  background: linear-gradient(145deg, #fff8e9, #ffedc8);
+  color: #0759a7;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.service-card:hover .service-icon-wrap {
+  transform: translateY(-3px) rotate(-5deg) scale(1.04);
+  background: linear-gradient(145deg, #ffefce, #ffe2a6);
+  color: #003495;
+  box-shadow: 0 0 22px rgba(252, 175, 60, 0.24);
+}
+
+.service-card-index {
+  color: #9aaabd;
+}
+
+.service-card-line {
+  background: linear-gradient(90deg, #0c9ef0, #fcaf3c);
+}
+
+@media (max-width: 639px) {
+  .services-tab {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .service-card {
+    min-height: 340px;
+  }
+
+  .service-marquee-group {
+    gap: 15px;
+    padding-right: 15px;
+  }
+
+  .services-marquee-track {
+    animation-duration: 44s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-section *,
+  .services-section *::before,
+  .services-section *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .services-marquee {
+    overflow-x: auto;
+  }
+
+  .services-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .service-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+}
