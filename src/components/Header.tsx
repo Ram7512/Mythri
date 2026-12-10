@@ -4,7 +4,7 @@ import mythriLogo from '../assets/logo.png'
 import { navigationItems } from '../data/navigation'
 import type { NavigationItem } from '../data/navigation'
 
-const itemClass = 'flex min-h-11 w-full items-center justify-between gap-1.5 rounded-lg px-3 text-sm whitespace-nowrap text-white/75 transition-colors hover:text-white focus-visible:outline-offset-1 active:bg-white/8 active:text-white motion-reduce:transition-none min-[1120px]:w-auto min-[1120px]:justify-center min-[1120px]:px-1 min-[1120px]:text-[13px] min-[1280px]:px-1.5 min-[1280px]:text-sm'
+const itemClass = 'flex min-h-11 w-full items-center justify-between gap-1.5 rounded-lg px-3 text-sm whitespace-nowrap text-white/75 transition-colors hover:text-mythri-gold focus-visible:outline-offset-1 active:bg-white/8 active:text-white motion-reduce:transition-none min-[1120px]:w-auto min-[1120px]:justify-center min-[1120px]:px-1 min-[1120px]:text-[13px] min-[1280px]:px-1.5 min-[1280px]:text-sm'
 
 type MenuItemProps = {
   item: NavigationItem
@@ -18,7 +18,7 @@ function MenuItem({ item, path, openPath, onToggle }: MenuItemProps) {
   const expanded = path.every((index, depth) => openPath[depth] === index)
   const panelId = `nav-menu-${path.join('-')}`
   const className = nested
-    ? 'flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm leading-snug text-white/75 transition-colors hover:bg-white/7 hover:text-white active:bg-white/12 motion-reduce:transition-none'
+    ? 'flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm leading-snug text-white/75 transition-colors hover:bg-white/7 hover:text-mythri-gold active:bg-white/12 motion-reduce:transition-none'
     : itemClass
 
   return (
@@ -135,7 +135,7 @@ export default function Header() {
 
         <button
           aria-disabled="true"
-          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-linear-to-r from-mythri-blue to-[#173f80] px-3.5 text-sm font-medium text-white transition hover:border-mythri-gold hover:brightness-110 active:brightness-90 motion-reduce:transition-none sm:min-h-11 sm:px-5"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-linear-to-r from-mythri-blue to-[#173f80] px-3.5 text-sm font-medium text-white transition hover:border-mythri-gold hover:text-mythri-gold hover:brightness-110 active:brightness-90 motion-reduce:transition-none sm:min-h-11 sm:px-5"
           tabIndex={-1}
           type="button"
         >
@@ -145,6 +145,7 @@ export default function Header() {
     </header>
   )
 }
+
 
 
 
