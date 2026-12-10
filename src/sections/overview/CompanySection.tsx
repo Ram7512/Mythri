@@ -7,7 +7,7 @@ export default function CompanySection() {
   return (
     <section className="ambient-navy" aria-label="Company information">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-10">
+        <Reveal className="mb-8">
           <SectionHeading title="Company information" description="Mythri’s company, investor, governance, and policy information in one place." />
         </Reveal>
         <div className="grid items-start gap-4 sm:grid-cols-2">

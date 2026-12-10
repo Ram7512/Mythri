@@ -46,7 +46,7 @@ function ArticleGrid() {
 export function BlogSection() {
   return (
     <section className={`${container} ${sectionSpace}`} id="blog">
-      <Reveal className="mb-11">
+      <Reveal className="mb-8">
         <SectionHeading title="Practical guides to" accent="digital finance" description="Explore practical reads on payments, banking, and business finance." />
       </Reveal>
       <ArticleGrid />
