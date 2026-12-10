@@ -7,7 +7,7 @@ export default function WhyChooseUsSection() {
   return (
     <section className="ambient-indigo" id="why-choose-us">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-11"><SectionHeading title="What problems" accent="do we solve?" description={content.intro} /></Reveal>
+        <Reveal className="mb-8"><SectionHeading title="What problems" accent="do we solve?" description={content.intro} /></Reveal>
         <div className="grid gap-5 sm:grid-cols-2">
           {content.problems.map((problem) => (
             <article className={`${surfaceCard} overflow-hidden p-5 sm:p-7`} key={problem.id}>
@@ -17,7 +17,7 @@ export default function WhyChooseUsSection() {
             </article>
           ))}
         </div>
-        <div className="mt-16 grid gap-8 lg:mt-23 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal><SectionHeading title="How we" accent="solve it" description={content.solutionsIntro} align="left" /></Reveal>
           <div className="divide-y divide-white/13 border-y border-white/13">
             {content.solutions.map(({ id, title, description, icon: Icon }, index) => (

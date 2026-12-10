@@ -22,6 +22,25 @@ const artwork: Record<string, string> = {
   'business-aeps': aadhaarArt,
 }
 
+const nonFlippingCards = new Set([
+  'prime-travel',
+  'prime-insurance',
+  'prime-wealth',
+  'prime-fastag',
+  'prime-municipal-tax',
+  'business-travel',
+  'business-insurance',
+  'business-utility-bills',
+  'business-credit-card',
+  'business-pan',
+])
+
+const contentSizedCards = new Set([
+  'business-utility-bills',
+  'business-credit-card',
+  'business-pan',
+])
+
 function linkedAudience(): ServiceGroupKey | undefined {
   const hash = window.location.hash
   if (hash.startsWith('#service-business-')) return 'businesses'
@@ -30,6 +49,8 @@ function linkedAudience(): ServiceGroupKey | undefined {
 
 export default function ServicesSection() {
   const [active, setActive] = useState<ServiceGroupKey>(() => linkedAudience() ?? 'primeCustomer')
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
+  const [pinnedCard, setPinnedCard] = useState<string | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
   useEffect(() => {
@@ -53,7 +74,7 @@ export default function ServicesSection() {
   return (
     <section id="services" className="ambient-navy">
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-10 flex flex-col items-center gap-7 sm:mb-13">
+        <Reveal className="mb-8 flex flex-col items-center gap-5 sm:mb-10">
           <SectionHeading title="Everyday services for" accent="digital finance" description="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses." />
           <div aria-label="Service audience" role="tablist" className="inline-flex rounded-full border border-white/12 bg-[#10131c] p-1">
             {groups.map((key, index) => (
@@ -87,26 +108,51 @@ export default function ServicesSection() {
           return (
             <div aria-labelledby={`tab-${key}`} hidden={active !== key} id={`services-${key}`} key={key} role="tabpanel" tabIndex={0}>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-                {cards.map(({ id, title, summary, icon: Icon }, index) => (
-                  <details className={`${surfaceCard} group p-5 transition-colors hover:border-mythri-blue/65 target:border-mythri-gold/60 sm:p-6 ${index === 3 || index === 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`} id={`service-${id}`} key={id}>
-                    <summary className="cursor-pointer list-none rounded-lg [&::-webkit-details-marker]:hidden">
-                      {artwork[id] ? (
-                        <img alt="" className="mb-6 aspect-[1.75] w-full rounded-xl border border-white/9 object-cover" loading="lazy" src={artwork[id]} />
-                      ) : (
-                        <span className="mb-5 grid size-11 place-items-center rounded-full bg-mythri-blue/35 text-mythri-link"><Icon aria-hidden="true" className="size-5" /></span>
-                      )}
-                      <h3 className="text-[1.4rem] leading-tight font-medium sm:text-2xl">{title}</h3>
-                      <p className="mt-2 mb-5 text-[0.95rem] leading-6 text-mythri-gray">{summary}</p>
-                      <span className={`text-sm ${textLink}`}>Service details <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" /></span>
-                    </summary>
-                    <ul className="mt-5 grid gap-2 border-t border-white/10 pt-4 text-sm text-mythri-gray">
-                      {serviceTopics[id]?.map((topic) => (
-                        <li className="rounded-lg bg-white/5 px-3 py-2 target:bg-mythri-blue/30 target:text-white" id={`service-${id}--${topicId(topic)}`} key={topic}>{topic}</li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 text-xs leading-5 text-mythri-gray">Service availability, fees, and enrollment details require confirmation.</p>
-                  </details>
-                ))}
+                {cards.map(({ id, title, summary, icon: Icon }, index) => {
+                  const flipped = hoveredCard === id || pinnedCard === id
+                  const isStaticCard = nonFlippingCards.has(id)
+                  const isContentSized = contentSizedCards.has(id)
+                  return (
+                    <article
+                      className={`service-card-perspective ${index === 3 || index === 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`}
+                      id={`service-${id}`}
+                      key={id}
+                      onMouseEnter={() => { if (!isStaticCard) setHoveredCard(id) }}
+                      onMouseLeave={() => { if (!isStaticCard) setHoveredCard(null) }}
+                    >
+                      <button
+                        aria-expanded={isStaticCard ? undefined : flipped}
+                        aria-label={isStaticCard ? title : `${title}: ${flipped ? 'hide' : 'show'} service details`}
+                        className={`service-card-inner block w-full rounded-[1.3rem] text-left ${isStaticCard ? (isContentSized ? 'service-card-content-sized' : 'service-card-static') : `service-card-flippable ${isContentSized ? 'service-card-content-sized' : ''} ${flipped ? 'is-flipped' : ''}`}`}
+                        onClick={() => {
+                          if (!isStaticCard) setPinnedCard((current) => current === id ? null : id)
+                        }}
+                        type="button"
+                      >
+                        <span className={`${surfaceCard} service-card-face service-card-front flex flex-col p-5 sm:p-6`}>
+                          {artwork[id] ? (
+                            <img alt="" className="mb-5 aspect-[1.75] w-full rounded-xl border border-white/9 object-cover" loading="lazy" src={artwork[id]} />
+                          ) : (
+                            <span className="mb-3 grid size-11 place-items-center rounded-full bg-mythri-blue/35 text-mythri-link"><Icon aria-hidden="true" className="size-5" /></span>
+                          )}
+                          <span className={`${title.length > 28 ? 'text-xl leading-tight sm:text-[1.35rem]' : 'text-[1.4rem] leading-tight sm:text-2xl'} font-medium`}>{title}</span>
+                          <span className="mt-2 text-[0.95rem] leading-6 text-mythri-gray">{summary}</span>
+                          {!isStaticCard && <span className={`mt-3 text-sm ${textLink}`}>View details <ChevronDown aria-hidden="true" className="-rotate-90 size-4" /></span>}
+                        </span>
+                        {!isStaticCard && (
+                          <span className={`${surfaceCard} service-card-face service-card-back flex flex-col p-5 sm:p-6`}>
+                            <span className="mb-2 text-base font-semibold leading-tight">{title}</span>
+                            <span className="grid gap-1.5 text-xs leading-5 text-mythri-gray">
+                              {serviceTopics[id]?.map((topic) => (
+                                <span className="rounded-lg bg-white/5 px-2.5 py-1.5" id={`service-${id}--${topicId(topic)}`} key={topic}>{topic}</span>
+                              ))}
+                            </span>
+                          </span>
+                        )}
+                      </button>
+                    </article>
+                  )
+                })}
               </div>
             </div>
           )

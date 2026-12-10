@@ -29,7 +29,7 @@ export default function ContactSection() {
     <section className="orbit-field" id="contact">
       <OrbitRings />
       <div className={`${container} ${sectionSpace}`}>
-        <Reveal className="mb-10">
+        <Reveal className="mb-8">
           <SectionHeading title="Have a question about" accent="a service?" description="Prepare an inquiry or find answers about payments and assisted banking." />
         </Reveal>
         <div className="mx-auto grid max-w-[62rem] gap-5 lg:grid-cols-[1.3fr_0.7fr]">

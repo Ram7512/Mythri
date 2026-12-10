@@ -11,7 +11,7 @@ const footerGroups = [
 export default function Footer() {
   return (
     <footer className="border-t border-white/8 bg-black text-white">
-      <div className={`${container} grid gap-10 pt-19 pb-13 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]`}>
+      <div className={`${container} grid gap-8 pt-12 pb-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]`}>
         <div>
           <a className="inline-flex rounded-lg bg-[#f6f7fb] px-3 py-2" href="/#home"><img alt="Mythri DigiTech Solutions Private Limited" className="h-auto w-22" height={585} src={logo} width={859} /></a>
           <p className="mt-4 max-w-[30ch] text-sm leading-6 text-white/65">Explore everyday digital banking and payment services.</p>
