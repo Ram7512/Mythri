@@ -15,7 +15,7 @@ export default function App() {
 
       const disclosure = target.closest('details')
       if (disclosure) disclosure.open = true
-      if (target.getClientRects().length) target.scrollIntoView({ behavior: 'instant' })
+      if (target.getClientRects().length) target.scrollIntoView({ behavior: 'auto' })
     }
 
     showSection()

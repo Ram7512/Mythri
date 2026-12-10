@@ -68,7 +68,7 @@ export default function ServicesSection() {
     const target = document.getElementById(window.location.hash.slice(1))
     const disclosure = target?.closest('details')
     if (disclosure) disclosure.open = true
-    target?.scrollIntoView({ behavior: 'instant' })
+    target?.scrollIntoView({ behavior: 'auto' })
   }, [active])
 
   return (

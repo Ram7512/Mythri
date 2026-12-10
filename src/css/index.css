@@ -20,7 +20,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: auto; scroll-padding-top: 1.25rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
   body { @apply m-0 min-h-screen bg-mythri-deep font-sans text-mythri-text antialiased; }
   :focus-visible { outline: 2px solid var(--color-mythri-gold); outline-offset: 4px; }
   button, a { -webkit-tap-highlight-color: transparent; }
@@ -239,11 +239,11 @@
 
 @media (max-height: 600px) {
   .journey-story .journey-sticky-content {
-    padding-block: 0.75rem;
+    padding-block: 0.5rem;
   }
 
   .journey-story .journey-section-heading {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .journey-story .journey-section-heading h2 {
@@ -258,11 +258,11 @@
   }
 
   .journey-story .journey-card-stage {
-    height: 220px;
+    height: 240px;
   }
 
   .journey-story .journey-card-motion {
-    height: 205px;
+    height: 220px;
   }
 
   .journey-story .journey-atm-card {

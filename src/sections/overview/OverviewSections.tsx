@@ -1,7 +1,7 @@
-import { ClipboardCheck, CreditCard, Store } from 'lucide-react'
+import { ArrowRight, Check, ClipboardCheck, CreditCard, Landmark, Store, WalletCards, Wifi } from 'lucide-react'
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import type { MotionValue } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import appImage from '../../assets/visual-mobile-banking.jpg'
 import merchantImage from '../../assets/visual-merchant-terminal.jpg'
 import reachImage from '../../assets/reach-banking-banner.jpg'
@@ -30,7 +30,7 @@ function JourneyCard({ title, copy, index, progress }: {
   progress: MotionValue<number>
 }) {
   const reducedMotion = useReducedMotion()
-  const relativePosition = (value: number) => ((index - value * 2 + 4.5) % 3) - 1.5
+  const relativePosition = (value: number) => ((index - value + 4.5) % 3) - 1.5
   const distance = useTransform(progress, (value) => Math.abs(relativePosition(value)))
   const activeAmount = useTransform(distance, (value) => Math.max(0, 1 - value))
   const x = useTransform(progress, (value) => `${relativePosition(value) * 76}%`)
@@ -41,16 +41,16 @@ function JourneyCard({ title, copy, index, progress }: {
     const active = Math.max(0, 1 - value)
     return sideVisibility * (0.28 + active * 0.72)
   })
-  const contentOpacity = useTransform(progress, (value) => Number(Math.round(value * 2) === index))
+  const contentOpacity = useTransform(progress, (value) => Number(Math.round(value) === index))
   const borderColor = useTransform(progress, (value) =>
-    Math.round(value * 2) % 3 === index ? '#f0aa2f' : '#75bfff66',
+    Math.round(value) % 3 === index ? '#f0aa2f' : '#75bfff66',
   )
   const zIndex = useTransform(distance, (value) => Math.round(10 - value))
 
   return (
     <m.li
       aria-label={`Journey milestone ${index + 1}: ${title}`}
-      className="journey-card-motion absolute left-1/2 top-1/2 h-[270px] w-[min(90vw,420px)] -translate-x-1/2 -translate-y-1/2 sm:h-[250px]"
+      className="journey-card-motion absolute left-1/2 top-1/2 h-[220px] w-[min(76vw,22rem)] -translate-x-1/2 -translate-y-1/2 sm:h-[250px] sm:w-[min(90vw,420px)]"
       style={{
         x,
         y: reducedMotion ? 0 : y,
@@ -59,18 +59,18 @@ function JourneyCard({ title, copy, index, progress }: {
         zIndex,
       }}
     >
-      <m.div className="journey-atm-card h-full w-full overflow-hidden rounded-[1.4rem] border-2 border-[#75bfff66] p-5 text-left shadow-[0_24px_70px_#0009] sm:p-6" style={{ borderColor }}>
+      <m.div className="journey-atm-card h-full w-full overflow-hidden rounded-[1.4rem] border-2 border-[#75bfff66] p-3.5 text-left shadow-[0_24px_70px_#0009] sm:p-6" style={{ borderColor }}>
         <m.div className="flex h-full flex-col" style={{ opacity: contentOpacity }}>
           <div className="flex items-start justify-between gap-3">
             <span aria-hidden="true" className="journey-card-chip"><span /></span>
             <span className="text-right text-[0.6rem] font-semibold tracking-[0.18em] text-white/55">MYTHRI<br />DIGITAL ACCESS</span>
           </div>
-          <div className="mt-4">
+          <div className="mt-3 sm:mt-4">
             <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-mythri-link">0{index + 1} / OUR JOURNEY</p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">{title}</h3>
-            <p className="mt-2 text-sm leading-5 text-white/70">{copy}</p>
+            <h3 className="mt-2 text-lg font-semibold tracking-tight text-white sm:text-2xl">{title}</h3>
+            <p className="mt-2 text-xs leading-4 text-white/70 sm:text-sm sm:leading-5">{copy}</p>
           </div>
-          <div className="mt-auto flex items-center justify-between pt-3">
+          <div className="mt-auto flex items-center justify-between pt-2 sm:pt-3">
             <span className="text-[0.6rem] font-medium tracking-[0.2em] text-white/45">MYTHRI • ACCESS FOR ALL</span>
             <span aria-hidden="true" className="flex -space-x-2">
               <span className="size-5 rounded-full bg-mythri-gold/90" />
@@ -89,15 +89,16 @@ export function JourneySection() {
     target: sectionRef,
     offset: ['start start', 'end end'],
   })
+  const journeyProgress = useTransform(scrollYProgress, (value) => Math.max(0, Math.min(2, value * 3 - 0.5)))
 
   return (
     <section className="ambient-indigo journey-story min-h-[300svh]" id="journey" ref={sectionRef}>
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
-        <div className={`${container} journey-sticky-content w-full py-8`}>
-          <Reveal className="journey-section-heading mb-6 sm:mb-8"><SectionHeading title="Our journey toward" accent="local access" description="Neighborhood merchants and digital tools help make essential financial services easier to reach." /></Reveal>
-          <ol aria-label="Our journey milestones" className="journey-card-stage relative mx-auto h-[270px] max-w-[1080px] list-none sm:h-[300px]">
+        <div className={`${container} journey-sticky-content w-full py-2 sm:py-8`}>
+          <Reveal className="journey-section-heading mb-2 sm:mb-8"><SectionHeading title="Our journey toward" accent="local access" description="Neighborhood merchants and digital tools help make essential financial services easier to reach." /></Reveal>
+          <ol aria-label="Our journey milestones" className="journey-card-stage relative mx-auto h-[250px] max-w-[1080px] list-none sm:h-[300px]">
             {milestones.map(([title, copy], index) => (
-              <JourneyCard copy={copy} index={index} key={title} progress={scrollYProgress} title={title} />
+              <JourneyCard copy={copy} index={index} key={title} progress={journeyProgress} title={title} />
             ))}
           </ol>
         </div>
@@ -190,14 +191,14 @@ export function GuideSection() {
           {[false, true].map((duplicate) => (
             <ol
               aria-hidden={duplicate || undefined}
-              className={`grid shrink-0 grid-cols-[repeat(3,min(76vw,19rem))] gap-4 pr-4 md:w-1/2 md:grid-cols-3 motion-reduce:w-full motion-reduce:grid-cols-1 motion-reduce:pr-0 motion-reduce:md:grid-cols-3 ${duplicate ? 'motion-reduce:hidden' : ''}`}
+              className={`grid shrink-0 grid-cols-[repeat(3,min(68vw,17rem))] gap-4 pr-4 md:w-1/2 md:grid-cols-3 motion-reduce:w-full motion-reduce:grid-cols-1 motion-reduce:pr-0 motion-reduce:md:grid-cols-3 ${duplicate ? 'motion-reduce:hidden' : ''}`}
               key={String(duplicate)}
             >
               {guideSteps.map(({ title, body, icon: Icon }, index) => (
-                <li className={`${surfaceCard} p-6 transition-colors duration-300 motion-reduce:transition-none sm:p-8 ${!reducedMotion && centeredCard === index + (duplicate ? guideSteps.length : 0) ? 'border-mythri-blue!' : 'border-mythri-gold/60!'}`} key={title}>
-                  <span className="mb-5 grid size-12 place-items-center rounded-full bg-mythri-blue/45 text-mythri-link"><Icon aria-hidden="true" className="size-5" /></span>
-                  <h3 className="text-xl font-medium tracking-tight">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-mythri-gray">{body}</p>
+                <li className={`${surfaceCard} p-4 transition-colors duration-300 motion-reduce:transition-none sm:p-5 md:p-7 ${!reducedMotion && centeredCard === index + (duplicate ? guideSteps.length : 0) ? 'border-mythri-blue!' : 'border-mythri-gold/60!'}`} key={title}>
+                  <span className="mb-4 grid size-10 place-items-center rounded-full bg-mythri-blue/45 text-mythri-link sm:size-11 md:size-12"><Icon aria-hidden="true" className="size-5" /></span>
+                  <h3 className="text-lg font-medium tracking-tight sm:text-xl">{title}</h3>
+                  <p className="mt-2 text-sm leading-5 text-mythri-gray sm:mt-3 sm:leading-6">{body}</p>
                 </li>
               ))}
             </ol>
@@ -323,7 +324,7 @@ export function AboutSection() {
             >
               <article
                 aria-pressed={selectedCard === title}
-                className={`h-full cursor-pointer rounded-[1.65rem] border bg-linear-to-br from-[#151e30] via-[#101624] to-[#0b0e16] p-3 shadow-[0_16px_40px_-24px_#000] transition-[border-color,box-shadow,translate] duration-300 hover:shadow-[0_24px_48px_-24px_#005eb975] motion-safe:hover:-translate-y-1 motion-reduce:transition-none sm:p-4 ${selectedCard === title ? 'border-mythri-gold/60' : 'border-white/10'}`}
+                className={`h-full cursor-pointer rounded-[1.65rem] border bg-linear-to-br from-[#151e30] via-[#101624] to-[#0b0e16] p-3 shadow-[0_16px_40px_-24px_#000] transition-[border-color,box-shadow,translate] duration-300 hover:border-mythri-gold hover:shadow-[0_24px_48px_-24px_#005eb975] motion-safe:hover:-translate-y-1 motion-reduce:transition-none sm:p-4 ${selectedCard === title ? 'border-mythri-gold/60' : 'border-white/10'}`}
                 onClick={() => setSelectedCard(title)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {

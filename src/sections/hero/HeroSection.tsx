@@ -24,7 +24,7 @@ export default function HeroSection() {
       <OrbitRings />
       <span aria-hidden="true" className="hero-orb hero-orb-gold" />
       <span aria-hidden="true" className="hero-orb hero-orb-blue" />
-      <div className="hero-main mx-auto max-w-[940px]">
+      <div className="hero-main mx-auto w-full min-w-0 max-w-[940px]">
         <m.p
           animate={{ opacity: 1, y: 0 }}
           className="inline-flex items-center gap-2 rounded-full border border-[#253659] bg-[#122142]/85 py-1.5 pr-3.5 pl-1.5 text-xs text-[#d0dcfa] sm:text-sm"
@@ -37,6 +37,7 @@ export default function HeroSection() {
         <Swiper
           a11y={{ enabled: true, wrapperLiveRegion: false }}
           autoplay={reducedMotion ? false : { delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: false }}
+          autoHeight
           className="hero-swiper mt-5"
           effect="fade"
           fadeEffect={{ crossFade: true }}
@@ -52,7 +53,7 @@ export default function HeroSection() {
                 <m.div
                   animate={isActive ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.985 }}
                   aria-hidden={!isActive}
-                  className="mx-auto grid min-h-[260px] content-start justify-items-center"
+                  className="mx-auto grid min-h-[236px] content-start justify-items-center sm:min-h-[260px]"
                   inert={!isActive}
                   initial={reducedMotion ? false : { opacity: 0, y: 14, scale: 0.985 }}
                   transition={{ duration: reducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -68,7 +69,7 @@ export default function HeroSection() {
                   </m.h1>
                   <m.p
                     animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                    className="mt-7 max-w-[53ch] text-pretty text-base leading-6 text-mythri-gray sm:mt-8"
+                    className="mt-5 max-w-[53ch] text-pretty text-base leading-6 text-mythri-gray sm:mt-8"
                     initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     transition={{ delay: reducedMotion || !isActive ? 0 : 0.08, duration: reducedMotion ? 0 : 0.25 }}
                   >
@@ -76,7 +77,7 @@ export default function HeroSection() {
                   </m.p>
                   <m.div
                     animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                    className="mt-7"
+                    className="mt-5 sm:mt-7"
                     initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     transition={{ delay: reducedMotion || !isActive ? 0 : 0.12, duration: reducedMotion ? 0 : 0.25 }}
                   >
