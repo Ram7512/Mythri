@@ -17,24 +17,24 @@ import type { ServiceGroup, ServiceGroupKey } from '../types/services'
 
 export const serviceGroups: Record<ServiceGroupKey, ServiceGroup> = {
   primeCustomer: {
-    label: 'Prime Customer',
+    label: 'Individuals',
     services: [
       {
         id: 'prime-utility-bills',
         title: 'Utility Bill Payments',
-        summary: 'Pay utility bills, recharge mobile services, and clear credit card bills in one app.',
+        summary: 'Explore utility bills, mobile recharges, and credit card dues.',
         icon: ReceiptText,
       },
       {
         id: 'prime-education-fees',
         title: 'Education Fee Payment',
-        summary: 'Pay school and college fees, including admission, transport, and uniform charges.',
+        summary: 'Explore school and college fee categories such as admission, transport, and uniforms.',
         icon: GraduationCap,
       },
       {
         id: 'prime-travel',
         title: 'Travel Services',
-        summary: 'Book bus and flight tickets, hotels, and trips through the Prime app.',
+        summary: 'Explore bus and flight tickets, hotel bookings, and travel packages.',
         icon: Plane,
       },
       {
@@ -52,19 +52,19 @@ export const serviceGroups: Record<ServiceGroupKey, ServiceGroup> = {
       {
         id: 'prime-wealth',
         title: 'Wealth Services',
-        summary: 'Access goal-based equity investments and SIPs powered by Axis Securities.',
+        summary: 'Learn about equity, funds, and systematic investment plans.',
         icon: TrendingUp,
       },
       {
         id: 'prime-fastag',
         title: 'FASTag',
-        summary: 'Get a FASTag, recharge an existing one, and pay tolls with ease.',
+        summary: 'Learn about getting a FASTag and recharging it for toll payments.',
         icon: Tags,
       },
       {
         id: 'prime-municipal-tax',
         title: 'Municipal Tax',
-        summary: 'Pay municipal taxes that support essential services in your city or town.',
+        summary: 'Learn about municipal tax payments for local public services.',
         icon: Building2,
       },
     ],
@@ -75,51 +75,53 @@ export const serviceGroups: Record<ServiceGroupKey, ServiceGroup> = {
       {
         id: 'business-dmt',
         title: 'Domestic Money Transfer (DMT)',
-        summary: 'Help customers transfer funds to recipients across India.',
+        summary: 'Learn about assisted money transfers to recipients within India.',
         icon: Send,
       },
       {
         id: 'business-micro-atm',
         title: 'Micro ATM (mATM)',
-        summary: 'Offer cash withdrawals, deposits, and fund transfers from your shop.',
+        summary: 'Learn how micro ATMs can support cash withdrawals and balance enquiries.',
         icon: Smartphone,
       },
       {
         id: 'business-aeps',
         title: 'Aadhaar Enabled Payment System (AePS)',
-        summary: 'Let customers withdraw cash or check their balance using Aadhaar.',
+        summary: 'Learn about Aadhaar-enabled withdrawals, balance enquiries, and mini statements.',
         icon: Fingerprint,
       },
       {
         id: 'business-travel',
         title: 'Travel Services',
-        summary: 'Book bus, hotel, and flight services for customers at your counter.',
+        summary: 'Explore assisted bus, hotel, and flight booking options.',
         icon: Plane,
       },
       {
         id: 'business-insurance',
         title: 'Insurance Services',
-        summary: 'Help customers access health, motor, travel, and life insurance options.',
+        summary: 'Explore health, motor, travel, and life insurance categories for assisted enquiries.',
         icon: ShieldCheck,
       },
       {
         id: 'business-utility-bills',
         title: 'Utility Bill Payments',
-        summary: 'Accept payments for electricity, water, FASTag, credit cards, and mobile bills.',
+        summary: 'Explore assisted payments for electricity, water, FASTag, credit cards, and mobile bills.',
         icon: ReceiptText,
       },
       {
         id: 'business-credit-card',
         title: 'Credit Card Bill Payment',
-        summary: 'Accept credit card bill payments at your service counter.',
+        summary: 'Learn about paying credit card dues through an assisted service point.',
         icon: CreditCard,
       },
       {
         id: 'business-pan',
         title: 'PAN Card Services',
-        summary: 'Help walk-in customers register for or update PAN cards.',
+        summary: 'Learn about assistance with PAN applications and updates.',
         icon: FileBadge,
       },
     ],
   },
 }
+
+

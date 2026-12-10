@@ -1,186 +1,120 @@
-import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import '../../css/Services.css'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { Reveal, SectionHeading } from '../../components/SectionLayout'
+import { container, surfaceCard, sectionSpace, textLink } from '../../components/sectionStyles'
+import billArt from '../../assets/visual-bill-payments.jpg'
+import educationArt from '../../assets/visual-education-payments.jpg'
+import financeArt from '../../assets/visual-business-finance.jpg'
+import localArt from '../../assets/visual-merchant-terminal.jpg'
+import transferArt from '../../assets/visual-domestic-transfer.jpg'
+import aadhaarArt from '../../assets/visual-aadhaar-banking.jpg'
 import { serviceGroups } from '../../data/services'
+import { serviceTopics, topicId } from '../../data/navigation'
 import type { ServiceGroupKey } from '../../types/services'
 
-const groupKeys: ServiceGroupKey[] = ['primeCustomer', 'businesses']
+const groups: ServiceGroupKey[] = ['primeCustomer', 'businesses']
+const artwork: Record<string, string> = {
+  'prime-utility-bills': billArt,
+  'prime-education-fees': educationArt,
+  'prime-loans': financeArt,
+  'business-dmt': transferArt,
+  'business-micro-atm': localArt,
+  'business-aeps': aadhaarArt,
+}
 
-function ServicesSection() {
-  const [activeGroup, setActiveGroup] =
-    useState<ServiceGroupKey>('primeCustomer')
-  const reducedMotion = Boolean(useReducedMotion())
-  const group = serviceGroups[activeGroup]
+function linkedAudience(): ServiceGroupKey | undefined {
+  const hash = window.location.hash
+  if (hash.startsWith('#service-business-')) return 'businesses'
+  if (hash.startsWith('#service-prime-')) return 'primeCustomer'
+}
 
-  const renderCards = (duplicate = false) => (
-    <div
-      aria-hidden={duplicate || undefined}
-      className="service-marquee-group"
-      key={`${activeGroup}-${duplicate ? 'duplicate' : 'primary'}`}
-    >
-      {group.services.map((service, index) => {
-        const ServiceIcon = service.icon
-        const entryDirection = index % 4
-        const entryOffset =
-          entryDirection === 0
-            ? { x: -40, y: 0 }
-            : entryDirection === 1
-              ? { x: 40, y: 0 }
-              : entryDirection === 2
-                ? { x: 0, y: 32 }
-                : { x: 0, y: -32 }
+export default function ServicesSection() {
+  const [active, setActive] = useState<ServiceGroupKey>(() => linkedAudience() ?? 'primeCustomer')
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
-        return (
-          <motion.article
-            className="service-card group relative flex h-full min-h-[340px] w-[280px] shrink-0 flex-col overflow-hidden rounded-[24px] border p-5 sm:min-h-[360px] sm:w-[300px] sm:p-6"
-            initial={
-              reducedMotion
-                ? false
-                : { opacity: 0, ...entryOffset, scale: 0.98 }
-            }
-            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.18 }}
-            whileHover={
-              reducedMotion
-                ? undefined
-                : {
-                    y: -5,
-                    scale: 1.01,
-                    transition: { duration: 0.2, delay: 0 },
-                  }
-            }
-            whileTap={reducedMotion ? undefined : { scale: 0.985 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.42,
-              delay: reducedMotion ? 0 : Math.min(index * 0.055, 0.33),
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            key={service.id}
-          >
-            <div className="mb-7 flex items-center justify-between">
-              <span className="service-icon-wrap grid size-[58px] place-items-center rounded-[18px]">
-                <ServiceIcon
-                  aria-hidden="true"
-                  className="size-[25px]"
-                  strokeWidth={1.75}
-                />
-              </span>
-              <span className="service-card-index text-xs font-semibold tabular-nums">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-            </div>
-            <h3 className="max-w-[270px] text-2xl leading-snug font-bold tracking-[-0.025em] text-mythri-deep">
-              {service.title}
-            </h3>
-            <p className="mt-4 text-base leading-7 text-mythri-gray">
-              {service.summary}
-            </p>
-            <span
-              aria-hidden="true"
-              className="service-card-line mt-auto block h-[3px] w-10 rounded-full pt-5 transition-all duration-300 group-hover:w-16"
-            />
-          </motion.article>
-        )
-      })}
-    </div>
-  )
+  useEffect(() => {
+    function switchAudience() {
+      const group = linkedAudience()
+      if (group) setActive(group)
+    }
+
+    window.addEventListener('hashchange', switchAudience)
+    return () => window.removeEventListener('hashchange', switchAudience)
+  }, [])
+
+  useEffect(() => {
+    if (linkedAudience() !== active) return
+    const target = document.getElementById(window.location.hash.slice(1))
+    const disclosure = target?.closest('details')
+    if (disclosure) disclosure.open = true
+    target?.scrollIntoView({ behavior: 'instant' })
+  }, [active])
 
   return (
-    <section
-      aria-labelledby="services-heading"
-      className="services-section relative isolate overflow-hidden"
-      id="services"
-    >
-      <div className="relative mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="mb-9 flex flex-col gap-7 md:mb-12 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[680px]">
-            <motion.p
-              className="services-eyebrow mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em]"
-              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 0.45 }}
-            >
-              <span className="size-2 rounded-full bg-mythri-gold" />
-              SERVICES FOR EVERYDAY NEEDS
-            </motion.p>
-            <motion.h2
-              className="text-4xl leading-tight font-bold tracking-[-0.045em] text-mythri-deep sm:text-5xl"
-              id="services-heading"
-              initial={reducedMotion ? false : { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 0.55, delay: reducedMotion ? 0 : 0.08 }}
-            >
-              Our Services
-            </motion.h2>
-            <motion.p
-              className="mt-4 max-w-[620px] text-base leading-7 text-mythri-gray sm:text-lg"
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 0.55, delay: reducedMotion ? 0 : 0.16 }}
-            >
-              Explore digital services for individuals and local businesses,
-              from everyday payments to travel, finance, and more.
-            </motion.p>
-          </div>
-
-          <div
-            aria-label="Choose a service audience"
-            className="services-tabs inline-flex w-fit rounded-2xl p-1.5"
-            role="tablist"
-          >
-            {groupKeys.map((key) => (
+    <section id="services" className="ambient-navy">
+      <div className={`${container} ${sectionSpace}`}>
+        <Reveal className="mb-10 flex flex-col items-center gap-7 sm:mb-13">
+          <SectionHeading title="Everyday services for" accent="digital finance" description="Explore payment, banking, travel, insurance, and finance categories for individuals and local businesses." />
+          <div aria-label="Service audience" role="tablist" className="inline-flex rounded-full border border-white/12 bg-[#10131c] p-1">
+            {groups.map((key, index) => (
               <button
-                aria-controls={`service-panel-${key}`}
-                aria-selected={activeGroup === key}
-                className={`services-tab rounded-xl px-4 py-3 text-sm font-bold transition sm:px-5 ${
-                  activeGroup === key ? 'is-selected' : ''
-                }`}
-                id={`service-tab-${key}`}
+                aria-controls={`services-${key}`}
+                aria-selected={active === key}
+                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${active === key ? 'bg-mythri-blue text-white' : 'text-mythri-gray hover:text-white'}`}
+                id={`tab-${key}`}
                 key={key}
-                onClick={() => setActiveGroup(key)}
+                onClick={() => setActive(key)}
+                onKeyDown={(event) => {
+                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+                  event.preventDefault()
+                  const next = event.key === 'Home' ? 0 : event.key === 'End' ? groups.length - 1 : 1 - index
+                  setActive(groups[next])
+                  tabs.current[next]?.focus()
+                }}
+                ref={(node) => { tabs.current[index] = node }}
                 role="tab"
+                tabIndex={active === key ? 0 : -1}
                 type="button"
               >
-                {activeGroup === key && (
-                  <motion.span
-                    className="service-tab-indicator"
-                    layoutId="service-tab-indicator"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10">
-                  {serviceGroups[key].label}
-                </span>
+                {serviceGroups[key].label}
               </button>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div
-          aria-labelledby={`service-tab-${activeGroup}`}
-          className="services-panel"
-          id={`service-panel-${activeGroup}`}
-          role="tabpanel"
-          tabIndex={0}
-        >
-          <div
-            aria-label={`${group.label} services scrolling automatically`}
-            className={`services-marquee ${reducedMotion ? 'is-static' : ''}`}
-            role="region"
-            tabIndex={0}
-          >
-            <div className="services-marquee-track" aria-live="off">
-              {renderCards()}
-              {renderCards(true)}
+        {groups.map((key) => {
+          const cards = [...serviceGroups[key].services].sort((a, b) => Number(Boolean(artwork[b.id])) - Number(Boolean(artwork[a.id])))
+          return (
+            <div aria-labelledby={`tab-${key}`} hidden={active !== key} id={`services-${key}`} key={key} role="tabpanel" tabIndex={0}>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+                {cards.map(({ id, title, summary, icon: Icon }, index) => (
+                  <details className={`${surfaceCard} group p-5 transition-colors hover:border-mythri-blue/65 target:border-mythri-gold/60 sm:p-6 ${index === 3 || index === 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`} id={`service-${id}`} key={id}>
+                    <summary className="cursor-pointer list-none rounded-lg [&::-webkit-details-marker]:hidden">
+                      {artwork[id] ? (
+                        <img alt="" className="mb-6 aspect-[1.75] w-full rounded-xl border border-white/9 object-cover" loading="lazy" src={artwork[id]} />
+                      ) : (
+                        <span className="mb-5 grid size-11 place-items-center rounded-full bg-mythri-blue/35 text-mythri-link"><Icon aria-hidden="true" className="size-5" /></span>
+                      )}
+                      <h3 className="text-[1.4rem] leading-tight font-medium sm:text-2xl">{title}</h3>
+                      <p className="mt-2 mb-5 text-[0.95rem] leading-6 text-mythri-gray">{summary}</p>
+                      <span className={`text-sm ${textLink}`}>Service details <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" /></span>
+                    </summary>
+                    <ul className="mt-5 grid gap-2 border-t border-white/10 pt-4 text-sm text-mythri-gray">
+                      {serviceTopics[id]?.map((topic) => (
+                        <li className="rounded-lg bg-white/5 px-3 py-2 target:bg-mythri-blue/30 target:text-white" id={`service-${id}--${topicId(topic)}`} key={topic}>{topic}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-xs leading-5 text-mythri-gray">Service availability, fees, and enrollment details require confirmation.</p>
+                  </details>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          )
+        })}
       </div>
     </section>
   )
 }
 
-export default ServicesSection
+
+

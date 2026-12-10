@@ -1,149 +1,107 @@
-import type { NavigationItem } from '../types/navigation'
+export const serviceTopics: Record<string, string[]> = {
+  'prime-utility-bills': ['Electricity', 'Water', 'Gas', 'Mobile recharge', 'Credit card dues'],
+  'prime-education-fees': ['Admission', 'Tuition', 'Transport', 'Uniform fees'],
+  'prime-travel': ['Flight booking', 'Bus tickets', 'Hotel booking', 'Travel packages'],
+  'prime-loans': ['Business loans', 'Personal loans', 'Gold loans'],
+  'prime-insurance': ['Life insurance', 'Health insurance', 'Travel insurance', 'General insurance'],
+  'prime-wealth': ['Equity', 'Derivatives', 'Mutual funds', 'Exchange-traded funds', 'Systematic investment plans', 'Tax-saving investments', 'Commodities'],
+  'prime-fastag': ['New FASTag', 'FASTag recharge', 'Toll payments'],
+  'prime-municipal-tax': ['Local tax bills', 'Municipal payments'],
+  'business-dmt': ['Domestic remittances', 'Assisted money transfers'],
+  'business-micro-atm': ['Cash withdrawal', 'Balance enquiry'],
+  'business-aeps': ['Cash withdrawal', 'Cash deposit', 'Balance enquiry', 'Aadhaar banking', 'Mini statement'],
+  'business-travel': ['Flight booking', 'Bus tickets', 'Hotel booking', 'Travel packages'],
+  'business-insurance': ['Life insurance', 'Health insurance', 'Travel insurance', 'General insurance'],
+  'business-utility-bills': ['Bharat Bill Payment System (BBPS)', 'Mobile recharge', 'Utility bills'],
+  'business-credit-card': ['Credit card dues', 'Payment reference'],
+  'business-pan': ['PAN application', 'PAN updates'],
+}
 
-const serviceLink = (id: string, label: string): NavigationItem => ({
-  id,
-  label,
-  href: '#services',
-})
+export const siteDirectories = {
+  company: {
+    title: 'Company',
+    entries: [
+      ['about', 'About us'], ['team', 'Our team'], ['awards', 'Awards'],
+      ['news', 'News and media'], ['careers', 'Careers'],
+    ],
+  },
+  investors: {
+    title: 'Investor relations',
+    entries: [
+      ['board', 'Board of directors'], ['management', 'Key and senior management'], ['committees', 'Committees'],
+      ['promoters', 'Promoters’ message'], ['shareholding', 'Shareholding information'],
+      ['financial-results', 'Financial results'], ['corporate-policies', 'Corporate policies'],
+      ['annual-reports', 'Annual reports'], ['ipo', 'IPO'], ['grievances', 'Investor grievances'],
+      ['group-company', 'Group company'], ['subsidiaries', 'Subsidiaries'], ['corporate-information', 'Corporate information'],
+      ['rta', 'Registrar and transfer agent'], ['material-creditors', 'Material creditors'],
+      ['material-contracts', 'Material contracts'], ['material-documents', 'Material documents'],
+    ],
+  },
+  governance: {
+    title: 'Corporate governance',
+    entries: [
+      ['annual-meetings', 'Annual general meetings'], ['extraordinary-meetings', 'Extraordinary general meetings'],
+      ['charter', 'Charter documents'], ['materiality', 'Materiality contacts'],
+    ],
+  },
+  policies: {
+    title: 'Policies',
+    entries: [['privacy', 'Privacy policy'], ['refunds', 'Refund policy'], ['terms', 'Terms and conditions'], ['disclaimer', 'Disclaimer']],
+  },
+}
 
-const menu = (
-  id: string,
-  label: string,
-  children: NavigationItem[],
-): NavigationItem => ({ id, label, children })
+export type NavigationItem = {
+  label: string
+  children?: NavigationItem[]
+}
+
+const items = (...labels: string[]): NavigationItem[] => labels.map((label) => ({ label }))
+const menu = (label: string, children: NavigationItem[]): NavigationItem => ({ label, children })
+
+const travel = menu('Travel Services', items('Flight Booking', 'Bus Ticket', 'Hotel Booking', 'Travel Package'))
+const loans = menu('Loans', items('Business Loan', 'Personal Loan', 'Gold Loan'))
+const insurance = menu('Insurance Services', items('Life Insurance', 'Health Insurance', 'Travel Insurance', 'General Insurance'))
 
 export const navigationItems: NavigationItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
-  menu('prime-customer', 'Prime Customer', [
-    serviceLink('prime-utility-bill-payments', 'Utility Bill Payments'),
-    serviceLink('prime-education-fee-payment', 'Education Fee Payment'),
-    menu('prime-travel-services', 'Travel Services', [
-      serviceLink('prime-flight-booking', 'Flight Booking'),
-      serviceLink('prime-bus-ticket', 'Bus Ticket'),
-      serviceLink('prime-hotel-booking', 'Hotel Booking'),
-      serviceLink('prime-travel-package', 'Travel Package'),
-    ]),
-    menu('prime-loans', 'Loans', [
-      serviceLink('prime-business-loan', 'Business Loan'),
-      serviceLink('prime-personal-loan', 'Personal Loan'),
-      serviceLink('prime-gold-loan', 'Gold Loan'),
-    ]),
-    menu('prime-insurance-services', 'Insurance Services', [
-      serviceLink('prime-life-insurance', 'Life Insurance'),
-      serviceLink('prime-health-insurance', 'Health Insurance'),
-      serviceLink('prime-travel-insurance', 'Travel Insurance'),
-      serviceLink('prime-general-insurance', 'General Insurance'),
-    ]),
-    menu('prime-wealth-services', 'Wealth Services', [
-      serviceLink('prime-equity', 'Equity'),
-      serviceLink('prime-derivatives', 'Derivatives'),
-      serviceLink('prime-mutual-funds', 'Mutual Funds'),
-      serviceLink('prime-etfs', 'Exchange Traded Funds (ETFs)'),
-      serviceLink('prime-sips', 'Systematic Investment Plans (SIP)'),
-      serviceLink('prime-tax-saving', 'Tax Saving'),
-      serviceLink('prime-commodities', 'Commodities'),
-    ]),
-    serviceLink('prime-fastag', 'FASTag'),
-    serviceLink('prime-municipal-tax', 'Municipal Tax'),
+  { label: 'Home' },
+  menu('Prime Customer', [
+    ...items('Utility Bill Payments', 'Education Fee Payment'),
+    travel,
+    loans,
+    insurance,
+    menu('Wealth Services', items('Equity', 'Derivatives', 'Mutual Funds', 'Exchange Traded Funds (ETFs)', 'Systematic Investment Plans (SIP)', 'Tax Saving', 'Commodities')),
+    ...items('FASTag', 'Municipal Tax'),
   ]),
-  menu('businesses', 'Businesses', [
-    serviceLink('business-dmt', 'Domestic Money Transfer (DMT)'),
-    menu('business-micro-atm', 'Micro ATM (mATM)', [
-      serviceLink('business-matm-cash-withdrawal', 'Cash Withdrawal'),
-      serviceLink('business-matm-balance-enquiry', 'Balance Enquiry'),
-    ]),
-    menu(
-      'business-aeps',
-      'Aadhaar Enabled Payment System (AePS)',
-      [
-        serviceLink('business-aeps-cash-deposits', 'Cash Deposits'),
-        serviceLink('business-aeps-balance-enquiry', 'Balance Enquiry'),
-        serviceLink('business-aeps-aadhaar-banking', 'Aadhaar Banking'),
-        serviceLink('business-aeps-mini-statement', 'Mini Statement'),
-      ],
-    ),
-    menu('business-travel-services', 'Travel Services', [
-      serviceLink('business-flight-booking', 'Flight Booking'),
-      serviceLink('business-bus-ticket', 'Bus Ticket'),
-      serviceLink('business-hotel-booking', 'Hotel Booking'),
-      serviceLink('business-travel-package', 'Travel Package'),
-    ]),
-    menu('business-insurance-services', 'Insurance Services', [
-      serviceLink('business-life-insurance', 'Life Insurance'),
-      serviceLink('business-health-insurance', 'Health Insurance'),
-      serviceLink('business-travel-insurance', 'Travel Insurance'),
-      serviceLink('business-general-insurance', 'General Insurance'),
-    ]),
-    menu('business-utility-bill-payments', 'Utility Bill Payments', [
-      serviceLink('business-bbps', 'Bharat Bill Payment System (BBPS)'),
-      serviceLink('business-recharge', 'Recharge'),
-    ]),
-    serviceLink('business-credit-card-bill-payment', 'Credit Card Bill Payment'),
-    serviceLink('business-pan-card-services', 'PAN Card Services'),
+  menu('Businesses', [
+    { label: 'Domestic Money Transfer (DMT)' },
+    menu('Micro ATM (mATM)', items('Cash Withdrawal', 'Balance Enquiry')),
+    menu('Aadhaar Enabled Payment System (AePS)', items('Cash Deposits', 'Balance Enquiry', 'Aadhaar Banking', 'Mini Statement')),
+    travel,
+    insurance,
+    menu('Utility Bill Payments', items('Bharat Bill Payment System (BBPS)', 'Recharge')),
+    ...items('Credit Card Bill Payment', 'PAN Card Services'),
   ]),
-  { id: 'travel-package', label: 'Travel Package', href: '#services' },
-  menu('loans', 'Loans', [
-    serviceLink('business-loan', 'Business Loan'),
-    serviceLink('personal-loan', 'Personal Loan'),
-    serviceLink('gold-loan', 'Gold Loan'),
+  { label: 'Travel Package' },
+  loans,
+  menu('Company', items('About Us', 'Our Team', 'Awards', 'News & Media')),
+  menu('Investor Relations', [
+    menu('Management', items('Details of Board', 'KMP & SMP', 'Committees')),
+    ...items('Promoters Message', 'Shareholding Information', 'Financial Results', 'Corporate Policies', 'Annual Report', 'IPO', 'Investor Grievances', 'Group Company', 'Subsidiary Company', 'Corporate Information', 'Details of RTA'),
+    menu('Others', items('Material Creditors', 'Material Contracts', 'Material Documents')),
   ]),
-  menu('company', 'Company', [
-    { id: 'about-us', label: 'About Us', href: '#about' },
-    { id: 'our-team', label: 'Our Team', href: '#about' },
-    { id: 'awards', label: 'Awards', href: '#about' },
-    { id: 'news-and-media', label: 'News & Media', href: '#about' },
+  menu('Corporate Governance', [
+    menu('General Meeting', items('Annual General Meeting', 'Extraordinary General Meeting')),
+    ...items('Charter Documents', 'Contact Details of KMP Responsible for Determining Materiality'),
   ]),
-  menu('investor-relations', 'Investor Relations', [
-    menu('management', 'Management', [
-      { id: 'details-of-board', label: 'Details of Board', href: '#about' },
-      { id: 'kmp-smp', label: 'KMP & SMP', href: '#about' },
-      { id: 'committees', label: 'Committees', href: '#about' },
-    ]),
-    { id: 'promoters-message', label: 'Promoters Message', href: '#about' },
-    {
-      id: 'shareholding-information',
-      label: 'Shareholding Information',
-      href: '#about',
-    },
-    { id: 'financial-results', label: 'Financial Results', href: '#about' },
-    { id: 'corporate-policies', label: 'Corporate Policies', href: '#about' },
-    { id: 'annual-report', label: 'Annual Report', href: '#about' },
-    { id: 'ipo', label: 'IPO', href: '#about' },
-    { id: 'investor-grievances', label: 'Investor Grievances', href: '#about' },
-    { id: 'group-company', label: 'Group Company', href: '#about' },
-    { id: 'subsidiary-company', label: 'Subsidiary Company', href: '#about' },
-    {
-      id: 'corporate-information',
-      label: 'Corporate Information',
-      href: '#about',
-    },
-    { id: 'details-of-rta', label: 'Details of RTA', href: '#about' },
-    menu('others', 'Others', [
-      { id: 'material-creditors', label: 'Material Creditors', href: '#about' },
-      { id: 'material-contracts', label: 'Material Contracts', href: '#about' },
-      { id: 'material-documents', label: 'Material Documents', href: '#about' },
-    ]),
-  ]),
-  menu('corporate-governance', 'Corporate Governance', [
-    menu('general-meeting', 'General Meeting', [
-      {
-        id: 'annual-general-meeting',
-        label: 'Annual General Meeting',
-        href: '#about',
-      },
-      {
-        id: 'extraordinary-general-meeting',
-        label: 'Extraordinary General Meeting',
-        href: '#about',
-      },
-    ]),
-    { id: 'charter-documents', label: 'Charter Documents', href: '#about' },
-    {
-      id: 'materiality-contact-details',
-      label: 'Contact Details of KMP Responsible for Determining Materiality',
-      href: '#about',
-    },
-  ]),
-  { id: 'blog', label: 'Blog', href: '#blog' },
-  { id: 'contact-us', label: 'Contact Us', href: '#contact' },
+  ...items('Blog', 'Contact Us'),
 ]
+
+export function topicId(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+}
+
+
+
+
+
+

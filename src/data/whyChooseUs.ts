@@ -1,3 +1,7 @@
+import street from '../assets/visual-merchant-terminal.jpg'
+import bills from '../assets/visual-bill-payments.jpg'
+import finance from '../assets/visual-business-finance.jpg'
+import merchant from '../assets/visual-domestic-transfer.jpg'
 import {
   Building2,
   Layers,
@@ -8,7 +12,7 @@ import type { WhyChooseUsContent } from '../types/whyChooseUs'
 
 export const whyChooseUsContent = {
   intro:
-    'We work to make everyday financial services more accessible in rural communities through practical, local-first digital solutions.',
+    'Everyday banking can be difficult to access when services are spread across towns or require a long trip.',
   problemsHeading: 'What Problems Do We Solve',
   problems: [
     {
@@ -17,8 +21,8 @@ export const whyChooseUsContent = {
       description:
         'People in smaller towns may have limited access to nearby digital banking and payment services.',
       imageSrc:
-        'https://images.unsplash.com/photo-1766716946030-5869da2a0ead?auto=format&fit=crop&w=1100&q=80',
-      imageAlt: 'Man in traditional Indian attire talking on a phone',
+        street,
+      imageAlt: 'Illustration of a merchant payment terminal',
     },
     {
       id: 'fragmented-financial-services',
@@ -26,9 +30,9 @@ export const whyChooseUsContent = {
       description:
         'Handling different banking and financial needs can require trips between towns and service locations.',
       imageSrc:
-        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1100&q=80',
+        bills,
       imageAlt:
-        'A hand holding a smartphone displaying a calculator app over financial paperwork',
+        'Illustration of digital payment tiles',
     },
     {
       id: 'investment-access',
@@ -36,8 +40,8 @@ export const whyChooseUsContent = {
       description:
         'Investment and wealth-building choices can be difficult to find in small-town and rural communities.',
       imageSrc:
-        'https://images.unsplash.com/photo-1709534486708-fb8f94150d0a?auto=format&fit=crop&w=1100&q=80',
-      imageAlt: 'Smartphone calculator app on financial report papers',
+        finance,
+      imageAlt: 'Illustrative business finance accessories',
     },
     {
       id: 'local-shop-income',
@@ -45,12 +49,12 @@ export const whyChooseUsContent = {
       description:
         'Local merchants often face narrow margins and have few additional ways to grow their income.',
       imageSrc:
-        'https://images.unsplash.com/photo-1785216346524-38260d16f87f?auto=format&fit=crop&w=1100&q=80',
-      imageAlt: 'Man in a white shirt and sarong standing in a shop',
+        merchant,
+      imageAlt: 'Illustration of linked payment devices',
     },
   ],
   solutionsIntro:
-    'We support local merchants and make essential services easier to access by bringing them closer to their communities.',
+    'Local assistance and digital tools can make it easier to find and use essential financial services.',
   solutionsHeading: 'How We Solve It',
   solutions: [
     {
@@ -62,9 +66,9 @@ export const whyChooseUsContent = {
     },
     {
       id: 'secure-platform',
-      title: 'Fast, Safe, Reliable Platform',
+      title: 'Clear payment information',
       description:
-        'Support real-time payments with secure technology and transparent customer support.',
+        'Help people review payment details and keep a reference for follow-up.',
       icon: ShieldCheck,
     },
     {
@@ -76,10 +80,12 @@ export const whyChooseUsContent = {
     },
     {
       id: 'app-for-everyone',
-      title: 'App Designed for Everyone',
+      title: 'Simple digital access',
       description:
-        'Make services easier to discover and use through a simple, user-friendly app.',
+        'Organize common services so people can find the right option in a digital interface.',
       icon: Building2,
     },
   ],
 } satisfies WhyChooseUsContent
+
+

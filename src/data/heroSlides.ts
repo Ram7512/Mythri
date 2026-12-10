@@ -1,54 +1,42 @@
-import {
-  Banknote,
-  BriefcaseBusiness,
-  Fingerprint,
-  GraduationCap,
-  ReceiptText,
-  Send,
-} from 'lucide-react'
 import type { HeroSlide } from '../types/hero'
 
 export const heroSlides: HeroSlide[] = [
   {
     id: 'digital-banking',
     title: 'Digital Banking Services',
-    summary:
-      'Explore everyday digital financial services, from payments and transfers to travel and more.',
-    icon: Banknote,
+    summary: 'Explore how local stores can bring everyday banking and payments closer to home.',
+    accent: 'Banking Services',
   },
   {
     id: 'education-fees',
     title: 'Education Fee Payment',
-    summary:
-      'Find digital options for school, college, and other education fee payments.',
-    icon: GraduationCap,
+    summary: 'Explore digital payments for school and college fees, including admission and transport.',
+    accent: 'Fee Payment',
   },
   {
     id: 'business-loan',
     title: 'Business Loan',
-    summary:
-      'Explore business financing services through a digital-first experience.',
-    icon: BriefcaseBusiness,
+    summary: 'Explore financing options for small businesses and their everyday funding needs.',
+    accent: 'Loan',
   },
   {
     id: 'domestic-money-transfer',
     title: 'Domestic Money Transfer (DMT)',
-    summary:
-      'Support domestic money transfers for customers across India through local service access.',
-    icon: Send,
+    summary: 'Learn how local service points can help customers send money within India.',
+    accent: 'Transfer (DMT)',
   },
   {
     id: 'aeps',
     title: 'Aadhaar Enabled Payment System (AePS)',
-    summary:
-      'Discover Aadhaar-enabled cash withdrawal, balance enquiry, and banking services.',
-    icon: Fingerprint,
+    summary: 'Learn how Aadhaar-enabled banking supports cash withdrawals and balance enquiries.',
+    accent: 'System (AePS)',
   },
   {
     id: 'bill-payments',
     title: 'Bill Payments & Recharges',
-    summary:
-      'Explore utility bill payments and recharges in one digital experience.',
-    icon: ReceiptText,
+    summary: 'Explore digital payments for electricity, water, gas, and mobile recharges.',
+    accent: '& Recharges',
   },
 ]
+
+

@@ -1,43 +1,122 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../assets/inter-tight-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-mythri-blue: #0879d1;
-  --color-mythri-bright: #0c9ef0;
-  --color-mythri-deep: #003495;
-  --color-mythri-gold: #fcaf3c;
-  --color-mythri-gray: #636363;
-  --color-mythri-background: #f5fafe;
-  --color-mythri-text: #243447;
-  --font-sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --color-mythri-blue: #005eb9;
+  --color-mythri-gold: #f0aa2f;
+  --color-mythri-deep: #000;
+  --color-mythri-gray: #afb3c0;
+  --color-mythri-background: #12151f;
+  --color-mythri-text: #f6f7fb;
+  --color-mythri-link: #9ec5ff;
+  --font-sans: "Inter Tight", Inter, "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
-  html {
-    min-width: 320px;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-width: 320px;
-    min-height: 100vh;
-    margin: 0;
-    background: #f5fafe;
-    color: #243447;
-    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  button:focus-visible,
-  a:focus-visible {
-    outline: 3px solid rgba(252, 175, 60, 0.9);
-    outline-offset: 3px;
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body { @apply m-0 min-h-screen bg-mythri-deep font-sans text-mythri-text antialiased; }
+  :focus-visible { outline: 2px solid var(--color-mythri-gold); outline-offset: 4px; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 }
+
+@layer components {
+  .gradient-title {
+    color: #b6ceff;
+    background: linear-gradient(180deg, #f4f7ff 5%, #a7bbff 48%, #557cf9 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .ambient-indigo {
+    background:
+      radial-gradient(ellipse at 46% 100%, #151734 0%, transparent 65%),
+      radial-gradient(ellipse at 85% 75%, #1b1429 0%, transparent 53%),
+      #000;
+  }
+
+  .ambient-navy {
+    background: radial-gradient(ellipse at 50% 15%, #0b1227 0%, #060912 40%, #000 80%);
+  }
+
+  .lit-panel {
+    background:
+      radial-gradient(ellipse at 12% 0%, #16223c, transparent 54%),
+      linear-gradient(160deg, #131722, #101119);
+  }
+
+  .orbit-field {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse 48% 60% at 50% 97%, #1d3993 0%, #0c1737 49%, transparent 100%),
+      radial-gradient(ellipse 27% 43% at 50% 5%, #10182c, transparent 100%),
+      #000;
+  }
+
+  .inner-field {
+    background: radial-gradient(ellipse 35% 95% at 50% 0%, #15203a 0%, #0a0e19 48%, transparent 100%), #000;
+  }
+
+  .orbit-field::before,
+  .orbit-field::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+  }
+
+  .orbit-field::before {
+    background-image:
+      radial-gradient(circle, #adbcff52 0 1px, transparent 1.6px),
+      radial-gradient(circle, #d9e4ff65 0 0.6px, transparent 1.5px),
+      radial-gradient(circle, #b8cfff55 0 0.7px, transparent 1.4px);
+    background-position: 6px 13px, 47px 26px, 95px 77px;
+    background-size: 147px 129px, 83px 111px, 197px 163px;
+    mask-image: radial-gradient(ellipse 50% 62% at 50% 57%, #000, transparent);
+  }
+
+  .orbit-field::after {
+    inset: auto 0 0;
+    height: 370px;
+    background: linear-gradient(0deg, #000 0%, transparent 32%);
+  }
+
+  .orbit-rings {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    display: grid;
+    justify-items: center;
+    height: min(390px, 68vw);
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 30%, transparent 100%);
+  }
+
+  .orbit-rings > span {
+    position: absolute;
+    width: min(970px, 125vw);
+    aspect-ratio: 1;
+    border: 1px dashed #869cf03b;
+    border-radius: 50%;
+  }
+
+  .orbit-rings > span:nth-child(2) { top: 23%; width: min(780px, 101vw); }
+  .orbit-rings > span:nth-child(3) { top: 46%; width: min(590px, 77vw); }
+}
+
+
+
