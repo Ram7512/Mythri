@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { LazyMotion } from 'framer-motion'
+import BackToTop from '../components/BackToTop'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Home from './Home'
@@ -32,6 +33,7 @@ export default function App() {
         </main>
       </LazyMotion>
       <Footer />
+      <BackToTop />
     </>
   )
 }
